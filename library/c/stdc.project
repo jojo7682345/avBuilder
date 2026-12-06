@@ -48,7 +48,9 @@ func requiresRecompile(source, object, dependencies){
 }
 
 func requiresRelink(elf, objects, additionalDependencies){
-    var relink;
+    if(!fileExists(elf)){
+        return 1;
+    }
     foreach dependency from additionalDependencies{
         if(fileLastModified(dependency) > fileLastModified(elf)){
             return 1;
