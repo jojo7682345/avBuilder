@@ -36,6 +36,12 @@ func compile(sources, outDir, flags, includes){
 }
 
 func requiresRecompile(source, object, dependencies){
+    if(!fileExists(object)){
+        return 1;
+    }
+    if(!fileExists(source)){
+        return 1;
+    }
     foreach dependency from dependencies {
         if(fileLastModified(dependency) > fileLastModified(object)){
             return 1;
@@ -52,11 +58,17 @@ func requiresRelink(elf, objects, additionalDependencies){
         return 1;
     }
     foreach dependency from additionalDependencies{
+        if(!fileExists(dependency)){
+            return 1;
+        }
         if(fileLastModified(dependency) > fileLastModified(elf)){
             return 1;
         }
     }
     foreach object from objects{
+        if(!fileExists(object)){
+            return 1;
+        }
         if(fileLastModified(object) > fileLastModified(elf)){
             return 1;
         }
